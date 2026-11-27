@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReBuild Relief | Housing & Materials Tracker</title>
+<style>
+:root{--ink:#18312d;--muted:#6b7d78;--green:#246b56;--green2:#dcefe5;--orange:#e49b47;--cream:#f5f7f2;--white:#fff;--line:#e3eae4;--red:#bd594d;--shadow:0 12px 35px #18312d0b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0} .app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+.sidebar{background:#183b33;color:#fff;padding:27px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;gap:11px;align-items:center;padding:0 9px}.brand-mark{width:40px;height:40px;background:#d9eddf;color:#1b5b46;border-radius:13px;display:grid;place-items:center;font-size:22px}.brand strong{font-size:17px;letter-spacing:-.3px}.brand small{display:block;color:#b6d1c3;font-size:11px;margin-top:1px}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#8db6a2;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:#c9ded3;padding:12px;border-radius:11px;font-weight:550}.nav button.active,.nav button:hover{background:#2b594b;color:white}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;background:#244d40;padding:16px;border-radius:14px;color:#d8e9df;font-size:12px}.side-bottom b{display:block;font-size:13px;margin-bottom:5px;color:white}.main{min-width:0;padding:30px clamp(18px,4vw,54px) 45px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}.eyebrow{color:var(--green);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1.4px}.topbar h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1.1px;line-height:1.15;margin:5px 0 0}.top-actions{display:flex;align-items:center;gap:10px}.date-chip{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:var(--muted);font-size:12px}.primary{background:var(--green);color:white;padding:11px 16px;border-radius:10px;font-weight:650}.primary:hover{background:#19523f}.section{display:none}.section.active{display:block}.welcome{background:#e5f0e6;border-radius:18px;padding:24px 27px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:21px;overflow:hidden}.welcome h2{font-size:22px;letter-spacing:-.6px;margin:4px 0 7px}.welcome p{margin:0;color:#55736a;max-width:560px;font-size:13px}.welcome .tag{display:inline-block;background:#fff9;border-radius:30px;padding:5px 10px;font-size:10px;color:#35624e;font-weight:700}.house-art{font-size:64px;filter:drop-shadow(0 7px 4px #245d3d18);padding:0 15px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:21px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.metric{padding:17px 18px}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.metric-icon{width:32px;height:32px;display:grid;place-items:center;background:#f0f5f0;border-radius:10px;font-size:16px}.metric strong{display:block;font-size:27px;letter-spacing:-1px;margin:11px 0 2px}.metric small{font-size:11px;color:var(--muted)}.positive{color:var(--green);font-weight:700}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:17px;margin-bottom:18px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.panel h3{font-size:15px;margin:0;letter-spacing:-.2px}.panel-sub{font-size:11px;color:var(--muted);margin-top:4px}.linkbtn{background:transparent;color:var(--green);font-size:12px;font-weight:700;padding:4px}.progress-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin:18px 0 7px;font-size:12px}.progress-row span:last-child{font-weight:700}.bar{height:8px;background:#edf2ee;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green);border-radius:20px;transition:width .3s}.legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:19px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.stage-list{display:grid;gap:13px}.stage-item{display:flex;align-items:center;gap:10px;font-size:12px}.stage-item .bar{flex:1;height:6px}.stage-item b{font-size:11px;min-width:30px;text-align:right}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:550px}.table th{text-align:left;color:#8a9993;font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}.table td{padding:13px 12px;border-bottom:1px solid #f0f3f0;font-size:12px}.table tr:last-child td{border-bottom:0}.family{display:flex;align-items:center;gap:9px;font-weight:650}.avatar{width:31px;height:31px;background:#e6f1e8;color:#356d53;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:800}.status{display:inline-block;padding:5px 8px;border-radius:7px;background:#edf5ed;color:#39704f;font-size:10px;font-weight:700;white-space:nowrap}.status.wait{background:#fff2df;color:#9b6b25}.status.done{background:#e7f4ec;color:#26734e}.inventory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stock-card{border:1px solid var(--line);border-radius:13px;padding:16px}.stock-card .stock-icon{font-size:25px}.stock-card h4{font-size:12px;margin:9px 0 3px}.stock-card strong{font-size:24px;letter-spacing:-.7px}.stock-card small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.stock-low{color:var(--red)!important}.stock-controls{display:flex;gap:6px;margin-top:13px}.stock-controls button{background:#edf4ee;color:#356d53;border-radius:7px;width:28px;height:27px;font-weight:800}.stock-controls button:hover{background:#d9e9dc}.stock-controls input{width:60px;border:1px solid var(--line);border-radius:7px;text-align:center;font-size:11px}.design-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.design-card{border:1px solid var(--line);border-radius:15px;padding:19px;background:white}.design-card h3{margin:0 0 5px;font-size:15px}.design-card p{color:var(--muted);font-size:12px;margin:0 0 15px}.design-visual{height:175px;background:#eef4ed;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:14px}.mini-house{position:relative;width:150px;height:95px;border:7px solid #b98b55;border-top:0;background:#f5e9d4;transform:translateY(13px)}.mini-house:before{content:"";position:absolute;top:-45px;left:-17px;width:166px;height:53px;background:#567b61;clip-path:polygon(50% 0,100% 100%,0 100%)}.mini-house:after{content:"";position:absolute;bottom:0;left:52px;width:33px;height:56px;background:#8c6848;border-radius:4px 4px 0 0}.feature-list{display:grid;gap:9px}.feature{display:flex;gap:9px;font-size:12px;color:#526b61}.check{color:var(--green);font-weight:900}.stage-select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:11px}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.filters input,.filters select,.modal input,.modal select{border:1px solid var(--line);background:white;padding:10px 12px;border-radius:9px;color:var(--ink)}.filters input{flex:1;min-width:170px}.modal-back{position:fixed;inset:0;background:#102b2580;display:none;place-items:center;padding:20px;z-index:5}.modal-back.show{display:grid}.modal{width:min(440px,100%);background:white;border-radius:17px;padding:24px;box-shadow:0 25px 80px #0002}.modal h2{font-size:20px;margin:0 0 5px}.modal p{color:var(--muted);font-size:12px;margin:0 0 18px}.form-grid{display:grid;gap:12px}.form-grid label{font-size:11px;color:var(--muted);display:grid;gap:5px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.secondary{background:#eef3ef;color:#3d6253;padding:10px 14px;border-radius:9px}.toast{position:fixed;bottom:22px;right:22px;background:#183b33;color:white;padding:12px 17px;border-radius:11px;font-size:12px;box-shadow:var(--shadow);display:none;z-index:10}.toast.show{display:block}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:1050px){.app{grid-template-columns:205px 1fr}.metrics{grid-template-columns:repeat(2,1fr)}.inventory-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{display:block}.sidebar{padding:13px 15px;gap:13px}.brand{padding:0}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 12px;font-size:12px}.main{padding:20px 15px}.topbar{align-items:flex-start}.date-chip{display:none}.welcome{padding:19px}.house-art{font-size:44px;padding:0}.grid2,.design-grid{grid-template-columns:1fr}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:23px}.panel{padding:16px}.inventory-grid{gap:9px}.stock-card{padding:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">⌂</div><div><strong>ReBuild Relief</strong><small>Housing recovery portal</small></div></div>
+  <div><div class="nav-label">Workspace</div><nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+    <button data-page="families"><span class="ico">⌂</span>Family tracker</button>
+    <button data-page="materials"><span class="ico">▤</span>Materials inventory</button>
+    <button data-page="design"><span class="ico">⌁</span>House design</button>
+  </nav></div>
+  <div class="side-bottom"><b>Community recovery</b>Every completed home is a step toward a safer, more permanent future.<br><br><span>Demo project · Frontend only</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">Disaster recovery • Field operations</div><h1 id="pageTitle">Reconstruction overview</h1></div><div class="top-actions"><div class="date-chip">📍 North District · Demo data</div><button class="primary" id="quickAdd">＋ Add family</button></div></header>
+
+<section class="section active" id="overview">
+  <div class="welcome"><div><span class="tag">RECOVERY IN ACTION</span><h2>Rebuilding safer homes, together.</h2><p>Track permanent housing progress, coordinate essential materials, and keep every beneficiary family moving toward a secure handover.</p></div><div class="house-art">🏡</div></div>
+  <div class="metrics">
+    <div class="metric"><div class="metric-top">Target homes <span class="metric-icon">⌂</span></div><strong id="targetCount">240</strong><small>Planned reconstruction units</small></div>
+    <div class="metric"><div class="metric-top">Completed homes <span class="metric-icon">✓</span></div><strong id="completedCount">86</strong><small><span class="positive" id="completionPct">36%</span> of target</small></div>
+    <div class="metric"><div class="metric-top">Families in progress <span class="metric-icon">♧</span></div><strong id="activeCount">112</strong><small>Currently under construction</small></div>
+    <div class="metric"><div class="metric-top">Material alerts <span class="metric-icon">⚑</span></div><strong id="alertCount">2</strong><small>Items below safety stock</small></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><h3>Housing completion</h3><div class="panel-sub">Target vs. permanent homes completed</div></div><button class="linkbtn" data-goto="families">View families →</button></div>
+      <div style="display:flex;align-items:end;gap:18px;margin:22px 0"><div><div class="eyebrow">Completed</div><div style="font-size:38px;font-weight:800;letter-spacing:-1px" id="bigComplete">86</div></div><div style="color:var(--muted);font-size:12px;padding-bottom:7px">of <b id="bigTarget">240</b> homes</div></div>
+      <div class="bar" style="height:13px"><span id="completionBar" style="width:36%"></span></div><div class="legend"><span><i class="dot" style="background:var(--green)"></i>Completed</span><span><i class="dot" style="background:#edf2ee"></i>Remaining target</span></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h3>Construction pipeline</h3><div class="panel-sub">Families by current stage</div></div></div><div class="stage-list" id="pipeline"></div></div>
+  </div>
+  <div class="panel"><div class="panel-head"><div><h3>Recent beneficiary updates</h3><div class="panel-sub">Latest construction activity</div></div><button class="linkbtn" data-goto="families">Open tracker →</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Beneficiary</th><th>Village</th><th>Current stage</th><th>Progress</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+</section>
+
+<section class="section" id="families">
+  <div class="panel"><div class="panel-head"><div><h3>Beneficiary family construction tracker</h3><div class="panel-sub">Update each family as work advances through six milestones.</div></div><button class="primary" id="addFamily">＋ Add family</button></div>
+  <div class="filters"><input id="familySearch" placeholder="Search family, ID or village…"><select id="stageFilter"><option value="">All stages</option></select></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Family / ID</th><th>Village</th><th>Construction stage</th><th>Progress</th><th>Update stage</th></tr></thead><tbody id="familyRows"></tbody></table></div></div>
+</section>
+
+<section class="section" id="materials">
+  <div class="panel"><div class="panel-head"><div><h3>Building materials inventory</h3><div class="panel-sub">Available stock at the district supply depot. Use + / − to adjust quantities.</div></div><button class="primary" id="stockUpdate">＋ Stock received</button></div>
+  <div class="inventory-grid" id="stockCards"></div>
+  <div style="margin-top:22px;padding:15px;background:#f5f8f4;border-radius:11px;font-size:12px;color:var(--muted)">ℹ️ This demo stores changes in your browser. Stock levels are illustrative and should be verified by field staff before real-world use.</div></div>
+</section>
+
+<section class="section" id="design">
+  <div class="panel" style="margin-bottom:17px"><div class="panel-head"><div><h3>Resilient low-cost house design</h3><div class="panel-sub">Conceptual design features for safer reconstruction.</div></div><span class="status">Concept preview</span></div>
+  <div class="design-grid">
+    <div class="design-card"><div class="design-visual"><div class="mini-house"></div></div><h3>🏗️ Bamboo framing</h3><p>Lightweight structural frame concept using treated bamboo members and bracing.</p><div class="feature-list"><div class="feature"><span class="check">✓</span>Diagonal bracing for frame stability</div><div class="feature"><span class="check">✓</span>Raised plinth to reduce dampness</div><div class="feature"><span class="check">✓</span>Local, renewable construction material</div></div></div>
+    <div class="design-card"><div class="design-visual"><div style="display:grid;grid-template-columns:repeat(5,30px);gap:3px;transform:rotate(-5deg)"><span class="brick"></span></div><div id="blockArt" style="position:absolute;display:grid;grid-template-columns:repeat(5,32px);gap:4px;transform:rotate(-5deg)"></div></div><h3>🧱 Interlocking earth blocks</h3><p>Compressed earth blocks with interlocking profiles for efficient wall construction.</p><div class="feature-list"><div class="feature"><span class="check">✓</span>Reduced mortar requirement</div><div class="feature"><span class="check">✓</span>Locally sourced soil where suitable</div><div class="feature"><span class="check">✓</span>Consistent block layout and bonding</div></div></div>
+    <div class="design-card"><div class="design-visual"><div style="width:190px;height:80px;background:#6b8b70;clip-path:polygon(50% 0,100% 35%,95% 42%,50% 12%,5% 42%,0 35%);position:relative"><div style="position:absolute;left:30px;right:30px;bottom:0;height:43px;background:#c5d6bf"></div></div><span style="position:absolute;bottom:20px;font-size:12px;color:#42634c">Roof + tie-down concept</span></div><h3>🌬️ Cyclone-resistant roof anchors</h3><p>Continuous roof-to-wall connections to help resist uplift during strong winds.</p><div class="feature-list"><div class="feature"><span class="check">✓</span>Secure roof sheet fasteners</div><div class="feature"><span class="check">✓</span>Strap / anchor connection concept</div><div class="feature"><span class="check">✓</span>Qualified local engineer review required</div></div></div>
+    <div class="design-card"><div class="design-visual" style="font-size:56px">🚿 🚽</div><h3>Essential sanitation</h3><p>Include a durable toilet and safe water access as part of the home handover.</p><div class="feature-list"><div class="feature"><span class="check">✓</span>Private, accessible toilet setup</div><div class="feature"><span class="check">✓</span>Drainage and water connection planning</div><div class="feature"><span class="check">✓</span>Hygiene and maintenance orientation</div></div></div>
+  </div>
+  <p class="panel-sub" style="margin:15px 3px 0">Illustrative frontend visualizer only—not construction drawings. Materials, foundations, and connections must be designed or approved for local soil, seismic and wind conditions by qualified professionals.</p>
+</section>
+<footer style="padding:20px 2px;color:#9aa8a1;font-size:10px">ReBuild Relief · Frontend prototype · Data remains in this browser</footer>
+</main></div>
+
+<div class="modal-back" id="familyModal"><div class="modal"><h2>Add beneficiary family</h2><p>Create a demo record for the construction tracker.</p><form id="familyForm" class="form-grid"><label>Family name<input required id="newName" placeholder="e.g. Sharma family"></label><label>Village<input required id="newVillage" placeholder="Village / settlement"></label><label>Current stage<select id="newStage"></select></label><div class="modal-actions"><button type="button" class="secondary" data-close>Cancel</button><button class="primary" type="submit">Add family</button></div></form></div></div>
+<div class="modal-back" id="stockModal"><div class="modal"><h2>Record stock received</h2><p>Add incoming materials to the depot inventory.</p><form id="stockForm" class="form-grid"><label>Material<select id="stockMaterial"></select></label><label>Quantity received<input type="number" min="1" required id="stockQty" placeholder="Enter quantity"></label><div class="modal-actions"><button type="button" class="secondary" data-close>Cancel</button><button class="primary" type="submit">Update stock</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const stages=["Site Clearing","Foundation","Walls","Roof Installation","Toilet Setup","Handover"];
+const materials=[
+ {id:"cement",name:"Bags of cement",unit:"bags",icon:"🧱",qty:680,min:150},
+ {id:"bamboo",name:"Bamboo poles",unit:"poles",icon:"🎋",qty:420,min:100},
+ {id:"sheets",name:"Corrugated sheets",unit:"sheets",icon:"🏠",qty:95,min:120},
+ {id:"doors",name:"Door frames",unit:"frames",icon:"🚪",qty:160,min:50}
+];
+const initialFamilies=[
+ {id:"RB-024",name:"Kumari family",village:"Rampur",stage:5},{id:"RB-025",name:"Singh family",village:"Rampur",stage:3},
+ {id:"RB-026",name:"Das family",village:"Bela",stage:2},{id:"RB-027",name:"Khan family",village:"Sundar",stage:4},
+ {id:"RB-028",name:"Devi family",village:"Bela",stage:1},{id:"RB-029",name:"Patel family",village:"North Colony",stage:0}
+];
+let families=JSON.parse(localStorage.getItem("rb_families")||"null")||initialFamilies;
+let stock=JSON.parse(localStorage.getItem("rb_stock")||"null")||materials;
+let target=240;
+function save(){localStorage.setItem("rb_families",JSON.stringify(families));localStorage.setItem("rb_stock",JSON.stringify(stock));}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function progress(f){return Math.round((f.stage/6)*100)}
+function completed(){return families.filter(f=>f.stage===6).length+80}
+function active(){return families.filter(f=>f.stage>0&&f.stage<6).length+106}
+function alerts(){return stock.filter(s=>s.qty<s.min).length}
+function renderOverview(){
+ const done=completed(), pct=Math.min(100,Math.round(done/target*100));
+ document.getElementById("targetCount").textContent=target;document.getElementById("completedCount").textContent=done;
+ document.getElementById("completionPct").textContent=pct+"%";document.getElementById("activeCount").textContent=active();document.getElementById("alertCount").textContent=alerts();
+ document.getElementById("bigComplete").textContent=done;document.getElementById("bigTarget").textContent=target;document.getElementById("completionBar").style.width=pct+"%";
+ const counts=stages.map((s,i)=>families.filter(f=>f.stage===i).length);
+ document.getElementById("pipeline").innerHTML=stages.slice(0,5).map((s,i)=>`<div><div class="stage-item"><span style="width:120px">${s}</span><div class="bar"><span style="width:${Math.max(4,counts[i]/Math.max(1,families.length)*100)}%"></span></div><b>${counts[i]}</b></div></div>`).join("");
+ document.getElementById("recentRows").innerHTML=families.slice(-5).reverse().map(rowHTML).join("");
+}
+function rowHTML(f){return `<tr><td><div class="family"><div class="avatar">${f.name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase()}</div><div>${f.name}<div class="panel-sub">${f.id}</div></div></div></td><td>${f.village}</td><td>${stages[Math.min(f.stage,5)]}</td><td><div class="bar" style="width:85px"><span style="width:${progress(f)}%"></span></div><small>${progress(f)}%</small></td><td><span class="status ${f.stage===6?'done':f.stage<2?'wait':''}">${f.stage===6?'Handed over':f.stage<2?'Early works':'In progress'}</span></td></tr>`}
+function renderFamilies(){
+ const q=document.getElementById("familySearch").value.toLowerCase(), sf=document.getElementById("stageFilter").value;
+ const list=families.filter(f=>(f.name+f.id+f.village).toLowerCase().includes(q)&&(sf===""||f.stage===+sf));
+ document.getElementById("familyRows").innerHTML=list.length?list.map(f=>`<tr><td><div class="family"><div class="avatar">${f.name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase()}</div><div>${f.name}<div class="panel-sub">${f.id}</div></div></div></td><td>${f.village}</td><td>${stages[Math.min(f.stage,5)]}</td><td><div class="bar" style="width:95px"><span style="width:${progress(f)}%"></span></div><small>${progress(f)}%</small></td><td><select class="stage-select" data-family="${f.id}">${stages.map((s,i)=>`<option value="${i}" ${f.stage===i?'selected':''}>${s}</option>`).join("")}</select></td></tr>`).join(""):'<tr><td colspan="5" class="empty">No families match your search.</td></tr>';
+}
+function renderStock(){document.getElementById("stockCards").innerHTML=stock.map(s=>`<div class="stock-card"><div class="stock-icon">${s.icon}</div><h4>${s.name}</h4><strong class="${s.qty<s.min?'stock-low':''}">${s.qty.toLocaleString()}</strong><small>${s.unit} available · Minimum ${s.min}</small><div class="stock-controls"><button data-stock="${s.id}" data-delta="-10">−</button><button data-stock="${s.id}" data-delta="10">+</button><input type="number" min="0" value="${s.qty}" data-editstock="${s.id}" aria-label="Set ${s.name} stock"></div></div>`).join("")}
+function refresh(){renderOverview();renderFamilies();renderStock()}
+function showPage(page){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("pageTitle").textContent={overview:"Reconstruction overview",families:"Family construction tracker",materials:"Materials inventory",design:"Resilient house design"}[page];}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+document.getElementById("familySearch").oninput=renderFamilies;
+document.getElementById("stageFilter").innerHTML='<option value="">All stages</option>'+stages.map((s,i)=>`<option value="${i}">${s}</option>`).join("");document.getElementById("stageFilter").onchange=renderFamilies;
+document.getElementById("newStage").innerHTML=stages.map((s,i)=>`<option value="${i}">${s}</option>`).join("");
+document.getElementById("stockMaterial").innerHTML=stock.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
+function openModal(id){document.getElementById(id).classList.add("show")}function closeModal(){document.querySelectorAll(".modal-back").forEach(m=>m.classList.remove("show"))}
+document.getElementById("addFamily").onclick=()=>openModal("familyModal");document.getElementById("quickAdd").onclick=()=>openModal("familyModal");document.getElementById("stockUpdate").onclick=()=>openModal("stockModal");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal);
+document.querySelectorAll(".modal-back").forEach(m=>m.onclick=e=>{if(e.target===m)closeModal()});
+document.getElementById("familyForm").onsubmit=e=>{e.preventDefault();const id="RB-"+String(30+families.length).padStart(3,"0");families.push({id,name:document.getElementById("newName").value.trim(),village:document.getElementById("newVillage").value.trim(),stage:+document.getElementById("newStage").value});save();refresh();closeModal();e.target.reset();toast("Family added to tracker")};
+document.getElementById("stockForm").onsubmit=e=>{e.preventDefault();const item=stock.find(s=>s.id===document.getElementById("stockMaterial").value);item.qty+=+document.getElementById("stockQty").value;save();refresh();closeModal();e.target.reset();toast("Inventory updated")};
+document.addEventListener("change",e=>{if(e.target.dataset.family){const f=families.find(x=>x.id===e.target.dataset.family);f.stage=+e.target.value;save();refresh();toast("Construction stage updated")}if(e.target.dataset.editstock){const s=stock.find(x=>x.id===e.target.dataset.editstock);s.qty=Math.max(0,+e.target.value||0);save();refresh();toast("Stock count saved")}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-stock]");if(b){const s=stock.find(x=>x.id===b.dataset.stock);s.qty=Math.max(0,s.qty+(+b.dataset.delta));save();refresh();toast("Inventory count adjusted")}});
+document.getElementById("blockArt").innerHTML=Array.from({length:15},(_,i)=>`<div style="height:20px;background:${i%2?'#b78b61':'#c9a477'};border:1px solid #a67b51;border-radius:3px"></div>`).join("");
+document.getElementById("dateChip");refresh();
+</script>
+</body>
+</html>
